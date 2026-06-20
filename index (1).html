@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavishka Nadun Bandara — Graphic Designer</title>
+<meta name="description" content="Kavishka Nadun Bandara — Freelance Graphic Designer based in Sri Lanka. Brand identity, social content, print collateral and campaign design.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#15130f;
+    --ink-soft:#211e18;
+    --paper:#f3efe6;
+    --paper-dim:#e9e2d2;
+    --paper-line: rgba(21,19,15,0.14);
+    --ink-line: rgba(243,239,230,0.16);
+    --magenta:#e8336d;
+    --cyan:#00aeef;
+    --yellow:#ffc400;
+    --muted:#6b6358;
+    --muted-light: rgba(243,239,230,0.62);
+    --radius: 2px;
+    --maxw: 1180px;
+    --ease: cubic-bezier(.22,1,.36,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+
+  p{ margin:0; }
+  a{ color:inherit; text-decoration:none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  img{ max-width:100%; display:block; }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+    letter-spacing:0.02em;
+  }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    font-weight:500;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--magenta);
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- registration mark icon ---------- */
+  .regmark{ width:13px; height:13px; flex:none; }
+  .regmark circle{ fill:none; stroke:currentColor; stroke-width:1.3; }
+  .regmark line{ stroke:currentColor; stroke-width:1.3; }
+
+  /* ---------- halftone texture ---------- */
+  .halftone{
+    position:absolute; inset:0;
+    background-image:radial-gradient(var(--paper-line) 1px, transparent 1px);
+    background-size:14px 14px;
+    opacity:0.5;
+    pointer-events:none;
+  }
+
+  /* ================= NAV ================= */
+  header.site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(243,239,230,0.86);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--paper-line);
+    transition:transform .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  header.site-nav.hide{ transform:translateY(-100%); }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:74px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces',serif; font-weight:700; font-size:18px;
+  }
+  .brand .mark{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--ink); color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600;
+    position:relative; flex:none;
+  }
+  .brand .mark::after{
+    content:""; position:absolute; inset:-4px;
+    border:1px solid var(--magenta); border-radius:50%;
+    opacity:0.5;
+  }
+  nav.links{ display:flex; align-items:center; gap:34px; }
+  nav.links a{
+    font-size:13px; font-weight:600; letter-spacing:0.03em;
+    position:relative; padding:4px 0; color:var(--ink);
+  }
+  nav.links a::after{
+    content:""; position:absolute; left:0; right:100%; bottom:0; height:1.5px;
+    background:var(--magenta); transition:right .3s var(--ease);
+  }
+  nav.links a:hover::after, nav.links a.active::after{ right:0; }
+
+  .nav-cta{
+    display:flex; align-items:center; gap:18px;
+  }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    padding:13px 22px;
+    border:1px solid currentColor;
+    border-radius:var(--radius);
+    white-space:nowrap;
+    transition:transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+  }
+  .btn-solid{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+  .btn-solid:hover{ transform:translateY(-2px); background:var(--magenta); border-color:var(--magenta); color:#fff; }
+  .btn-ghost{ background:transparent; color:var(--ink); }
+  .btn-ghost:hover{ transform:translateY(-2px); background:var(--ink); color:var(--paper); }
+  .btn-ghost-light{ background:transparent; color:var(--paper); border-color:var(--ink-line); }
+  .btn-ghost-light:hover{ transform:translateY(-2px); background:var(--paper); color:var(--ink); border-color:var(--paper); }
+  .btn-solid-light{ background:var(--paper); color:var(--ink); border-color:var(--paper); }
+  .btn-solid-light:hover{ transform:translateY(-2px); background:var(--magenta); border-color:var(--magenta); color:#fff; }
+
+  .nav-toggle{ display:none; background:none; border:none; padding:8px; }
+  .nav-toggle span{ display:block; width:22px; height:2px; background:var(--ink); margin:5px 0; transition:all .3s var(--ease); }
+
+  /* ================= HERO ================= */
+  .hero{
+    position:relative;
+    background:var(--ink); color:var(--paper);
+    padding:168px 0 96px;
+    overflow:hidden;
+  }
+  .hero .halftone{ opacity:0.06; filter:invert(1); }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1fr auto; gap:40px;
+    align-items:end;
+  }
+  .hero-eyebrow{ color:var(--cyan); margin-bottom:28px; }
+  .hero-name{
+    font-size:clamp(42px, 7.4vw, 92px);
+    line-height:0.98;
+    font-weight:600;
+    position:relative;
+    display:inline-block;
+  }
+  .hero-name .reg-layer{
+    position:absolute; inset:0; mix-blend-mode:screen; pointer-events:none;
+  }
+  .hero-name .reg-layer.cy{ color:var(--cyan); transform:translate(2.5px,-2px); }
+  .hero-name .reg-layer.mg{ color:var(--magenta); transform:translate(-2.5px,2px); }
+  .hero-name .reg-top{ position:relative; color:var(--paper); }
+
+  .hero-role{
+    margin-top:26px;
+    font-size:clamp(14px,1.6vw,17px);
+    color:var(--muted-light);
+    max-width:560px;
+    font-weight:400;
+  }
+  .hero-role b{ color:var(--paper); font-weight:600; }
+
+  .hero-actions{
+    display:flex; gap:14px; margin-top:42px; flex-wrap:wrap;
+  }
+
+  .hero-side{
+    display:flex; flex-direction:column; gap:14px; align-items:flex-end;
+    padding-bottom:8px;
+  }
+  .swatchbar{ display:flex; gap:6px; }
+  .swatch{
+    width:30px; height:30px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:600;
+  }
+  .swatch.c{ background:var(--cyan); color:#01313f; }
+  .swatch.m{ background:var(--magenta); color:#3a0314; }
+  .swatch.y{ background:var(--yellow); color:#3a2c00; }
+  .swatch.k{ background:var(--paper); color:var(--ink); }
+  .hero-tag{ font-size:10px; color:var(--muted-light); text-align:right; max-width:160px; }
+
+  .hero-meta{
+    position:relative; z-index:2;
+    margin-top:90px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid var(--ink-line);
+    padding-top:22px;
+    flex-wrap:wrap; gap:14px;
+  }
+  .hero-meta .mono{ font-size:11px; color:var(--muted-light); letter-spacing:0.08em; }
+
+  /* ================= SECTION SHELL ================= */
+  section{ position:relative; padding:108px 0; }
+  section.tight{ padding:80px 0; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:56px; flex-wrap:wrap;
+  }
+  .section-title{ font-size:clamp(30px,4vw,46px); margin-top:14px; }
+  .section-note{ max-width:300px; font-size:14px; color:var(--muted); padding-bottom:6px; }
+
+  .hairline{ height:1px; background:var(--paper-line); border:none; margin:0; }
+
+  /* ================= ABOUT ================= */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:64px;
+  }
+  .about-copy p{ font-size:19px; line-height:1.65; color:var(--ink); }
+  .about-copy p + p{ margin-top:18px; color:var(--muted); font-size:16px; }
+
+  .stat-rail{ display:flex; flex-direction:column; gap:0; margin-top:36px; border-top:1px solid var(--paper-line); }
+  .stat-row{ display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid var(--paper-line); }
+  .stat-row .num{ font-family:'Fraunces',serif; font-size:26px; font-weight:600; }
+  .stat-row .lbl{ font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace; letter-spacing:0.05em; text-transform:uppercase; }
+
+  .about-side{
+    background:var(--paper-dim); border:1px solid var(--paper-line); border-radius:var(--radius);
+    padding:30px; height:fit-content;
+  }
+  .about-side h4{ font-size:14px; font-family:'JetBrains Mono',monospace; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:18px; font-weight:600; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+  .tag-row:last-child{ margin-bottom:0; }
+  .tag{
+    font-size:12px; font-family:'JetBrains Mono',monospace; padding:7px 12px;
+    border:1px solid var(--paper-line); border-radius:20px; color:var(--ink);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .tag::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--magenta); }
+
+  /* ================= CAPABILITIES ================= */
+  .cap-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--paper-line); border:1px solid var(--paper-line); }
+  .cap-card{
+    background:var(--paper); padding:42px; position:relative;
+    transition:background .3s var(--ease);
+  }
+  .cap-card:hover{ background:var(--paper-dim); }
+  .cap-card .cap-no{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--magenta); margin-bottom:24px; display:block; }
+  .cap-card h3{ font-size:23px; margin-bottom:12px; }
+  .cap-card p{ font-size:14.5px; color:var(--muted); line-height:1.65; }
+  .cap-card .corner{
+    position:absolute; top:18px; right:18px; width:13px; height:13px; opacity:0.35;
+  }
+
+  /* ================= TIMELINE (experience + education) ================= */
+  .timeline{ position:relative; }
+  .timeline::before{
+    content:""; position:absolute; left:128px; top:6px; bottom:6px; width:1px; background:var(--paper-line);
+  }
+  .t-item{ display:grid; grid-template-columns:128px 1fr; gap:0; padding:34px 0; position:relative; }
+  .t-item + .t-item{ border-top:1px solid var(--paper-line); }
+  .t-date{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); padding-right:20px; padding-top:4px; }
+  .t-dot{
+    position:absolute; left:124px; top:40px; width:9px; height:9px; border-radius:50%;
+    background:var(--magenta); border:2px solid var(--paper); box-shadow:0 0 0 1px var(--paper-line);
+  }
+  .t-body{ padding-left:36px; }
+  .t-role{ font-size:21px; margin-bottom:4px; }
+  .t-org{ font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--magenta); margin-bottom:16px; display:block; letter-spacing:0.03em; }
+  .t-list{ display:flex; flex-direction:column; gap:9px; }
+  .t-list li{ font-size:14.5px; color:var(--muted); padding-left:18px; position:relative; line-height:1.55; }
+  .t-list li::before{ content:"—"; position:absolute; left:0; color:var(--paper-line); color:var(--muted); opacity:0.5; }
+
+  /* ================= SKILLS ================= */
+  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:48px; }
+  .skill-group h4{ font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--magenta); margin-bottom:26px; font-weight:600; }
+  .skill-row{ margin-bottom:22px; }
+  .skill-row:last-child{ margin-bottom:0; }
+  .skill-row .s-top{ display:flex; justify-content:space-between; margin-bottom:8px; font-size:14.5px; font-weight:600; }
+  .dots{ display:flex; gap:5px; }
+  .dot{ width:9px; height:9px; border-radius:50%; background:var(--paper-line); }
+  .dot.on{ background:var(--ink); }
+  .skill-group:nth-child(1) .dot.on{ background:var(--magenta); }
+  .skill-group:nth-child(2) .dot.on{ background:var(--cyan); }
+  .skill-group:nth-child(3) .dot.on{ background:var(--ink); }
+
+  /* ================= CONTACT ================= */
+  .contact-sec{ background:var(--ink); color:var(--paper); }
+  .contact-sec .eyebrow{ color:var(--cyan); }
+  .contact-grid{ display:grid; grid-template-columns:1.2fr 1fr; gap:60px; align-items:start; }
+  .contact-title{ font-size:clamp(32px,5vw,56px); line-height:1.05; margin-top:16px; color:var(--paper); max-width:560px; }
+  .contact-sub{ margin-top:22px; font-size:16px; color:var(--muted-light); max-width:460px; }
+  .contact-actions{ display:flex; gap:14px; margin-top:36px; flex-wrap:wrap; }
+
+  .contact-card{
+    border:1px solid var(--ink-line); border-radius:var(--radius); padding:34px;
+  }
+  .c-row{ display:flex; justify-content:space-between; align-items:center; padding:16px 0; border-bottom:1px solid var(--ink-line); gap:16px; }
+  .c-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .c-row:first-child{ padding-top:0; }
+  .c-row .c-lbl{ font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted-light); }
+  .c-row .c-val{ font-size:15px; font-weight:600; text-align:right; }
+  .c-row a.c-val:hover{ color:var(--cyan); }
+
+  /* ================= FOOTER ================= */
+  footer{ background:var(--ink); color:var(--muted-light); border-top:1px solid var(--ink-line); padding:26px 0; }
+  .foot-inner{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12px; font-family:'JetBrains Mono',monospace; letter-spacing:0.03em; }
+
+  /* ================= BACK TO TOP ================= */
+  .back-top{
+    position:fixed; right:24px; bottom:24px; z-index:900;
+    width:46px; height:46px; border-radius:50%;
+    background:var(--ink); color:var(--paper); border:1px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; visibility:hidden; transform:translateY(10px);
+    transition:all .35s var(--ease);
+  }
+  .back-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+  .back-top:hover{ background:var(--magenta); border-color:var(--magenta); }
+
+  /* ================= REVEAL ANIMATION ================= */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 900px){
+    .about-grid, .contact-grid{ grid-template-columns:1fr; }
+    .cap-grid{ grid-template-columns:1fr; }
+    .skills-grid{ grid-template-columns:1fr; gap:36px; }
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero-side{ align-items:flex-start; flex-direction:row; }
+    .hero-tag{ text-align:left; }
+    .timeline::before{ left:14px; }
+    .t-item{ grid-template-columns:1fr; }
+    .t-date{ padding-right:0; padding-bottom:8px; }
+    .t-dot{ left:10px; top:6px; }
+    .t-body{ padding-left:30px; }
+  }
+
+  @media (max-width: 760px){
+    nav.links, .nav-cta .btn-ghost{ display:none; }
+    .nav-toggle{ display:block; }
+    .wrap{ padding:0 20px; }
+    .hero{ padding-top:140px; }
+    section{ padding:72px 0; }
+    .section-head{ flex-direction:column; align-items:flex-start; }
+  }
+
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--ink); z-index:1100;
+    display:flex; flex-direction:column; justify-content:center; gap:0;
+    padding:32px;
+    transform:translateY(-100%); transition:transform .4s var(--ease);
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{
+    font-family:'Fraunces',serif; font-size:32px; color:var(--paper); padding:14px 0;
+    border-bottom:1px solid var(--ink-line);
+  }
+  .mobile-close{ position:absolute; top:28px; right:28px; background:none; border:none; color:var(--paper); }
+  .mobile-close span{ display:block; width:22px; height:2px; background:var(--paper); margin:5px 0; }
+  .mobile-close span:first-child{ transform:rotate(45deg) translate(4px,4px); }
+  .mobile-close span:last-child{ transform:rotate(-45deg) translate(4px,-4px); }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="#home" class="brand">
+      <span class="mark">KNB</span>
+      Kavishka&nbsp;Bandara
+    </a>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="resume.pdf" download class="btn btn-ghost">Résumé</a>
+      <a href="#contact" class="btn btn-solid">Hire me</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu"><span></span><span></span></button>
+  <a href="#about">About</a>
+  <a href="#capabilities">Capabilities</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="halftone"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          FREELANCE GRAPHIC DESIGNER — SRI LANKA
+        </div>
+        <h1 class="hero-name" aria-label="Kavishka Nadun Bandara">
+          <span class="reg-layer cy" aria-hidden="true">Kavishka<br>Nadun Bandara</span>
+          <span class="reg-layer mg" aria-hidden="true">Kavishka<br>Nadun Bandara</span>
+          <span class="reg-top">Kavishka<br>Nadun Bandara</span>
+        </h1>
+        <p class="hero-role">I design <b>brand identities and visual systems</b> — logos, colour, typography, and the campaigns that carry them — for small businesses and growing brands, on screen and in print.</p>
+        <div class="hero-actions">
+          <a href="#capabilities" class="btn btn-solid-light">View capabilities</a>
+          <a href="resume.pdf" download class="btn btn-ghost-light">Download résumé</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="swatchbar" aria-hidden="true">
+          <span class="swatch c">C</span>
+          <span class="swatch m">M</span>
+          <span class="swatch y">Y</span>
+          <span class="swatch k">K</span>
+        </div>
+        <div class="hero-tag mono">Print-ready. Pixel-perfect. On brief.</div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <span class="mono">DESIGNING BRAND VISUALS SINCE 2020</span>
+      <span class="mono">PHOTOSHOP · ILLUSTRATOR · CAPCUT · AI TOOLS</span>
+      <span class="mono">BASED IN HANDESSA, SRI LANKA</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          PROFILE
+        </div>
+        <h2 class="section-title">About</h2>
+      </div>
+      <p class="section-note">A short introduction to how I work, and what I bring to a brand.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>I'm a freelance graphic designer based in Handessa, Sri Lanka, building brand identities and campaign visuals since 2020. My work spans logo systems, colour and type direction, and the social and print collateral that keep a brand consistent everywhere it shows up.</p>
+        <p>I move between Photoshop, Illustrator and CapCut daily, and bring AI tools into the workflow to move faster from concept to client-ready file — without losing the craft in between.</p>
+
+        <div class="stat-rail">
+          <div class="stat-row">
+            <span class="num">6+</span>
+            <span class="lbl">Years designing brand visuals</span>
+          </div>
+          <div class="stat-row">
+            <span class="num">2</span>
+            <span class="lbl">Languages — Sinhala &amp; English</span>
+          </div>
+          <div class="stat-row">
+            <span class="num">4</span>
+            <span class="lbl">Core tools — Photoshop, Illustrator, CapCut, AI</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-side reveal">
+        <h4>Currently</h4>
+        <div class="tag-row">
+          <span class="tag">BMS (Hons) Marketing Management — OUSL</span>
+        </div>
+        <h4>Beyond the studio</h4>
+        <div class="tag-row">
+          <span class="tag">Music</span>
+          <span class="tag">Traveling</span>
+          <span class="tag">Video Games</span>
+          <span class="tag">Artificial Intelligence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ============ CAPABILITIES ============ -->
+<section id="capabilities">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          WHAT I CREATE
+        </div>
+        <h2 class="section-title">Capabilities</h2>
+      </div>
+      <p class="section-note">Four areas of design work I'm hired for again and again.</p>
+    </div>
+
+    <div class="cap-grid reveal">
+      <div class="cap-card">
+        <svg class="corner regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+        <span class="cap-no mono">BRAND</span>
+        <h3>Brand Identity</h3>
+        <p>Logos, colour palettes and typography systems, designed to hold together and stay consistent across every touchpoint.</p>
+      </div>
+      <div class="cap-card">
+        <svg class="corner regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+        <span class="cap-no mono">SOCIAL</span>
+        <h3>Social &amp; Digital Content</h3>
+        <p>Posts, ads and content layouts for Instagram, Facebook and LinkedIn that keep a feed recognisably on-brand.</p>
+      </div>
+      <div class="cap-card">
+        <svg class="corner regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+        <span class="cap-no mono">PRINT</span>
+        <h3>Print &amp; Marketing Collateral</h3>
+        <p>Posters, flyers, banners and brochures, prepared print-ready and coordinated directly with printers.</p>
+      </div>
+      <div class="cap-card">
+        <svg class="corner regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+        <span class="cap-no mono">CAMPAIGN</span>
+        <h3>Campaigns &amp; Concepts</h3>
+        <p>Visual concepts for digital campaigns and promotions, developed alongside marketing teams to drive engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          TRACK RECORD
+        </div>
+        <h2 class="section-title">Experience</h2>
+      </div>
+      <p class="section-note">Where the work has happened, most recent first.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date mono">DEC 2023 —<br>MAR 2026</div>
+        <div class="t-body">
+          <h3 class="t-role">Graphic Designer</h3>
+          <span class="t-org">Devsmark Pvt. Ltd.</span>
+          <ul class="t-list">
+            <li>Designed brand identities — logos, colour palettes and typography systems.</li>
+            <li>Created social posts, ads and content layouts for Instagram, Facebook and LinkedIn.</li>
+            <li>Produced print marketing materials: posters, flyers, banners and brochures.</li>
+            <li>Developed visual concepts for digital campaigns and promotions.</li>
+            <li>Managed multiple projects in parallel, meeting deadlines and quality standards.</li>
+            <li>Prepared print-ready files and coordinated directly with printers.</li>
+            <li>Maintained brand consistency across all design materials.</li>
+            <li>Worked with the marketing team to improve engagement through visuals.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date mono">2021 —<br>PRESENT</div>
+        <div class="t-body">
+          <h3 class="t-role">Graphic Designer</h3>
+          <span class="t-org">Freelance</span>
+          <ul class="t-list">
+            <li>Designed logos, brand identities and visual assets for small businesses and startups.</li>
+            <li>Created social media designs, ads and promotional graphics for online platforms.</li>
+            <li>Worked directly with clients to understand requirements and deliver custom solutions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          GROUNDING
+        </div>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <p class="section-note">Academic background, in chronological order.</p>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date mono">2019</div>
+        <div class="t-body">
+          <h3 class="t-role">G.C.E. Ordinary Level Examination</h3>
+          <span class="t-org">Sarasavi Uyana College, Peradeniya</span>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date mono">2021 —<br>PRESENT</div>
+        <div class="t-body">
+          <h3 class="t-role">Advanced Certificate in Entrepreneurship &amp; Small Business Management</h3>
+          <span class="t-org">Open University of Sri Lanka (OUSL)</span>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date mono">2022</div>
+        <div class="t-body">
+          <h3 class="t-role">G.C.E. Advanced Level Examination — Science Stream</h3>
+          <span class="t-org">Vidyartha College, Kandy</span>
+        </div>
+      </div>
+      <div class="t-item">
+        <div class="t-dot"></div>
+        <div class="t-date mono">2026 —<br>2030</div>
+        <div class="t-body">
+          <h3 class="t-role">BMS (Honours) in Marketing Management</h3>
+          <span class="t-org">Open University of Sri Lanka (OUSL) — Undergraduate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          TOOLKIT
+        </div>
+        <h2 class="section-title">Skills</h2>
+      </div>
+      <p class="section-note">Software, workflow and language fluency.</p>
+    </div>
+
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <h4>Design Software</h4>
+        <div class="skill-row">
+          <div class="s-top"><span>Photoshop</span></div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="s-top"><span>Illustrator</span></div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="s-top"><span>CapCut</span></div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Workflow</h4>
+        <div class="skill-row">
+          <div class="s-top"><span>AI-assisted design tools</span></div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-row">
+          <div class="s-top"><span>Sinhala</span></div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="s-top"><span>English</span></div>
+          <div class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact-sec">
+  <div class="halftone" style="opacity:.06; filter:invert(1);"></div>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">
+          <svg class="regmark" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5.5"/><line x1="7" y1="0" x2="7" y2="14"/><line x1="0" y1="7" x2="14" y2="7"/></svg>
+          GET IN TOUCH
+        </div>
+        <h2 class="contact-title">Let's build something on&#8209;brand.</h2>
+        <p class="contact-sub">Have a brand that needs an identity, a campaign that needs visuals, or collateral that needs to go to print? I'd like to hear about it.</p>
+        <div class="contact-actions">
+          <a href="mailto:nadunbandara836@gmail.com" class="btn btn-solid-light">Email me</a>
+          <a href="resume.pdf" download class="btn btn-ghost-light">Download résumé</a>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <div class="c-row">
+          <span class="c-lbl">Email</span>
+          <a class="c-val" href="mailto:nadunbandara836@gmail.com">nadunbandara836@gmail.com</a>
+        </div>
+        <div class="c-row">
+          <span class="c-lbl">Phone</span>
+          <a class="c-val" href="tel:+94767031565">+94 76 703 1565</a>
+        </div>
+        <div class="c-row">
+          <span class="c-lbl">Location</span>
+          <span class="c-val">Handessa, Sri Lanka</span>
+        </div>
+        <div class="c-row">
+          <span class="c-lbl">Available for</span>
+          <span class="c-val">Freelance &amp; contract</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap foot-inner">
+    <span>KNB — GRAPHIC DESIGNER</span>
+    <span>&copy; 2026 KAVISHKA NADUN BANDARA. ALL RIGHTS RESERVED.</span>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 13V3M3 8L8 3L13 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script>
+  // smooth nav active state + hide-on-scroll
+  const nav = document.getElementById('siteNav');
+  let lastY = window.scrollY;
+
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > 120 && y > lastY) { nav.classList.add('hide'); }
+    else { nav.classList.remove('hide'); }
+    lastY = y;
+
+    document.getElementById('backTop').classList.toggle('show', y > 600);
+  }, { passive: true });
+
+  // active link highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav.links a');
+  const setActive = () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 140;
+      if (window.scrollY >= top) current = sec.id;
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  // back to top
+  document.getElementById('backTop').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // mobile menu
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('mobileMenu');
+  const close = document.getElementById('mobileClose');
+  toggle.addEventListener('click', () => menu.classList.add('open'));
+  close.addEventListener('click', () => menu.classList.remove('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  // reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
